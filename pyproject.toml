@@ -115,6 +115,9 @@ deps = [ "pre" ]
 python = [ "3.14" ]
 
 [tool.hatch.envs.hatch-test.overrides]
+matrix.deps.extra-dependencies = [
+  { if = [ "pre" ], value = "numba>=0.68" },
+]
 matrix.deps.env-vars = [
   { if = [ "min" ], key = "UV_CONSTRAINT", value = "ci/min-deps.txt" },
   { if = [ "pre" ], key = "UV_PRERELEASE", value = "allow" },

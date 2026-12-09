@@ -6,7 +6,7 @@ from ._core.merge import concat
 from ._core.schema import HIDATA_ENCODING_TYPE, HIDATA_ENCODING_VERSION, HiDataSchemaError, validate
 from .io import read_h5_hd, read_hd, read_zarr_hd
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "HiData",
