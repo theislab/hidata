@@ -116,6 +116,33 @@ them, from eQTL mapping and rare variant tests to colocalization and LD score re
 [patpy](https://github.com/lueckenlab/patpy) computes representations of patients or samples from their cells and
 compares them across a cohort.
 
+## Release notes
+
+The [changelog](https://hidata.readthedocs.io/en/latest/changelog.html) lists the changes in each release, and the
+[GitHub releases](https://github.com/theislab/hidata/releases) hold the release notes of every version.
+
 ## Citation
 
-If you use HiData, please cite it as described in [CITATION.cff](https://github.com/theislab/hidata/blob/main/CITATION.cff).
+HiData is introduced in the cellink preprint. If you use HiData, please cite the
+[preprint](https://doi.org/10.64898/2026.12.04.771383):
+
+> Arnoldt, L., Engelmann, J. P., Holtkamp, E. et al. cellink bridges donor genotypes and single-cell profiles for
+> end-to-end single-cell genetics. bioRxiv (2026). https://doi.org/10.64898/2026.12.04.771383
+
+```bibtex
+@article{arnoldt2026cellink,
+  title = {cellink bridges donor genotypes and single-cell profiles for end-to-end single-cell genetics},
+  author = {Arnoldt, Lucas and Engelmann, Jan P. and Holtkamp, Eva and Nappi, Antonio and Aliyeva, Ayshan and
+            Muck, Marcel and Consoli, Lorenzo and Pinto, Goncalo and Roellin, Eljas and Gold, Ilan and
+            Ozleyen, Selman and Giacopuzzi, Edoardo and {CARDINAL Consortium} and van Heel, David A. and
+            Soranzo, Nicole and Gagneur, Julien and Stegle, Oliver and Clarke, Brian and Casale, Francesco Paolo and
+            Theis, Fabian J.},
+  journal = {bioRxiv},
+  year = {2026},
+  doi = {10.64898/2026.12.04.771383},
+  url = {https://www.biorxiv.org/content/10.64898/2026.12.04.771383v1}
+}
+```
+
+The same reference is in [CITATION.cff](https://github.com/theislab/hidata/blob/main/CITATION.cff), which GitHub
+offers under "Cite this repository".
