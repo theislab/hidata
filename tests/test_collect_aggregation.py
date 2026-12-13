@@ -21,31 +21,35 @@ def _constant_within_group_hd() -> HiData:
         ),
         var=pd.DataFrame(index=["const_gene", "var_gene"]),
     )
+    cells.obsm["constant_embedding"] = np.array([[2.0], [2.0], [5.0], [5.0]])
     return HiData(G=groups, C=cells, group_id="patient")
 
 
-def test_get_df_applies_func_to_constant_numeric_and_bool_columns():
+def test_get_df_aggregates_constant_measurements_and_preserves_annotations():
     hd = _constant_within_group_hd()
 
-    summed = hd.get_df(["const_gene", "var_gene", "const_count", "qc_pass", "site"], level="group", func="sum")
+    summed = hd.get_df(
+        ["const_gene", "var_gene", "constant_embedding", "const_count", "qc_pass", "site"], level="group", func="sum"
+    )
     expected_bulk = hd.pseudobulk(func="sum")
 
     np.testing.assert_allclose(summed["const_gene"].to_numpy(), expected_bulk[:, "const_gene"].X.ravel())
     np.testing.assert_allclose(summed["var_gene"].to_numpy(), expected_bulk[:, "var_gene"].X.ravel())
-    np.testing.assert_array_equal(summed["const_count"].to_numpy(), [4, 10])
-    np.testing.assert_array_equal(summed["qc_pass"].to_numpy(), [2, 0])
+    np.testing.assert_allclose(summed["constant_embedding"].to_numpy(), [4.0, 10.0])
+    np.testing.assert_array_equal(summed["const_count"].to_numpy(), [2, 5])
+    np.testing.assert_array_equal(summed["qc_pass"].to_numpy(), [True, False])
     assert summed["site"].tolist() == ["A", "B"]
 
     variances = hd.get_df("const_gene", level="group", func="var")
     np.testing.assert_allclose(variances["const_gene"].to_numpy(), [0.0, 0.0])
 
 
-def test_pull_obs_applies_func_to_constant_numeric_and_bool_columns():
+def test_pull_obs_preserves_constant_numeric_and_bool_columns():
     hd = _constant_within_group_hd()
 
-    hd.pull_obs({"const_count": "total_count", "qc_pass": "n_passed", "site": "site"}, func="sum")
-    np.testing.assert_array_equal(hd.obs["total_count"].to_numpy(), [4, 10])
-    np.testing.assert_array_equal(hd.obs["n_passed"].to_numpy(), [2, 0])
+    hd.pull_obs(["const_count", "qc_pass", "site"], func="sum")
+    np.testing.assert_array_equal(hd.obs["const_count"].to_numpy(), [2, 5])
+    np.testing.assert_array_equal(hd.obs["qc_pass"].to_numpy(), [True, False])
     assert hd.obs["site"].tolist() == ["A", "B"]
 
 
