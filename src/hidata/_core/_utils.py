@@ -458,19 +458,22 @@ def broadcast(frame: pd.DataFrame, codes: np.ndarray, index: pd.Index) -> pd.Dat
     return pd.DataFrame({c: frame[c].array.take(codes) for c in frame.columns}, index=index)
 
 
-def collect(frame: pd.DataFrame, codes: np.ndarray, n_groups: int, index: pd.Index, func, what: str) -> pd.DataFrame:
+def collect(
+    frame: pd.DataFrame, codes: np.ndarray, n_groups: int, index: pd.Index, func, what: str, *, aggregate_constant: bool
+) -> pd.DataFrame:
     """Combine the rows of ``frame`` within groups given by ``codes``.
 
-    Columns that are constant within every group keep their value and dtype. Other numeric columns
-    are aggregated with ``func``, and other non numeric columns raise an error.
+    Constant columns keep their value and dtype unless ``aggregate_constant`` is set
+    for numeric or boolean measurements. Varying numeric columns are aggregated.
     """
     first = first_positions(codes, n_groups)
     columns = {}
     for column in frame.columns:
         values = frame[column]
-        if is_constant_within(values, codes, first):
+        is_numeric = pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values)
+        if not (aggregate_constant and is_numeric) and is_constant_within(values, codes, first):
             columns[column] = values.array.take(first, allow_fill=True)
-        elif pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values):
+        elif is_numeric:
             member = codes >= 0
             grouped = values[member].groupby(codes[member]).agg(func)
             columns[column] = grouped.reindex(np.arange(n_groups)).to_numpy()

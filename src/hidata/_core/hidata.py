@@ -1035,9 +1035,10 @@ class HiData:
 
         Keys can name group or subgroup columns, cell annotations, genes or other variables of ``C``,
         variables of an AnnData ``G``, or ``obsm`` keys of any level, which expand into one column per
-        dimension. Values from coarser levels are repeated for their members, values from finer
-        levels are aggregated with ``func`` when numeric and kept when constant within the unit. A
-        prefix such as ``"G:age"``, ``"S:timepoint"`` or ``"C:n_genes"`` selects the level when a name
+        dimension. Values from coarser levels are repeated for their members. Genes, other variables
+        and ``obsm`` values from finer levels are aggregated with ``func``. Annotation columns from finer
+        levels are kept when constant within each unit and otherwise aggregated when numeric. A prefix
+        such as ``"G:age"``, ``"S:timepoint"`` or ``"C:n_genes"`` selects the level when a name
         exists at several levels, and ``"rna:CD14"`` selects a modality of a MuData ``C``.
 
         Parameters
@@ -1047,7 +1048,7 @@ class HiData:
         level
             ``"cell"``, ``"subgroup"`` or ``"group"``.
         func
-            Aggregation of numeric values moved from finer levels.
+            Aggregation for measurements and varying numeric annotations from finer levels.
         layer
             Layer of ``C`` to read genes from instead of ``X``.
         mod
